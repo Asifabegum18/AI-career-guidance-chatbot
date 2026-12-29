@@ -1,78 +1,218 @@
-# CareerPilot AI — Evidence-Based AI Career Intelligence Platform
+# CareerPilot AI – Intelligent Career Guidance Platform
 
-CareerPilot AI helps students, freshers, and early-career professionals evaluate their real readiness, map deterministic career fits across 12 technology roles, verify competencies through practical assessments, compare profiles against real job descriptions, and execute prerequisite-aware learning roadmaps.
+An AI-powered career guidance platform designed to help students, fresh graduates, working professionals, and career switchers discover suitable career paths, identify skill gaps, and build personalized learning roadmaps.
 
----
+## Overview
 
-## Core Capabilities
+CareerPilot AI provides personalized career guidance through an interactive platform that combines user profiling, AI-powered recommendations, skill assessment, and career readiness tracking.
 
-- **Career DNA Engine**: Structured 5-pillar profile covering academic background, 8 technical capability domains, verifiable project/GitHub/internship evidence, career constraints, and work-style preferences—explicitly separating self-reported skills from demonstrated proficiency and surfacing targeted follow-up questions.
-- **Deterministic Career Mapping Engine**: 12-role competency database (`AI Engineer`, `Applied AI Engineer`, `Machine Learning Engineer`, `Data Scientist`, `Data Analyst`, `Data Engineer`, `Software Engineer`, `Backend Developer`, `Full Stack Developer`, `Cloud Engineer`, `MLOps Engineer`, `Business Intelligence Analyst`) with configurable 4-pillar scoring (**Interest Fit**, **Technical Competency Fit**, **Evidence Strength**, **Entry-Level Readiness**), side-by-side role comparison, progression maps, and a **What-If Career Simulator**.
-- **Competency & Skill-Gap Intelligence**: 0–5 proficiency ledger, prerequisite-ordered skill-gap matrix, interactive **Quiz**, **Conceptual**, and sandboxed **Coding** assessments, plus artifact-based evidence verification.
-- **Job Market Intelligence**: Extracts required vs. preferred skills, experience, education, location, and work mode from pasted JDs or configured live job APIs (Adzuna / JSearch), preserving source provenance and freshness without inventing vacancies.
-- **Adaptive Roadmaps & Project Intelligence**: Prerequisite-aware phase generation, learning-hour logging, mastery-proof tracking, dynamic plan adaptation, 12-attribute gap-closing project blueprints, and an 8-dimension **Project Evidence Evaluator**.
-- **Resume & Portfolio Intelligence**: Genuine PDF (`pdf-parse`) and DOCX (`mammoth`) text extraction with magic-byte validation, target-role & JD keyword alignment, unsupported-claim detection, portfolio completeness checks, and explicitly labeled internal heuristic scoring.
-- **Context-Aware AI Mentor & Mock Interviews**: Authorized context injection across all user intelligence records, prompt versioning (`v2.0`), prompt-injection isolation, Zod output validation, per-user AI rate limiting, deterministic interview score rollups, and honest offline context fallbacks when `GEMINI_API_KEY` is absent.
-- **Career Readiness Analytics Dashboard**: Real-data Career Readiness Index, separated Interest/Skill/Readiness indicators, historical SVG trend tracking, and deterministic recommended next actions.
+The platform aims to help users understand their current competencies, identify areas for improvement, and make informed career decisions through structured learning and assessment.
 
----
+## Key Features
 
-## Architecture & Tech Stack
+### 1. Career DNA – Personalized User Profiling
+- Supports multiple user personas:
+  - College Students
+  - Recent Graduates / Freshers
+  - Working Professionals
+  - Career Switchers
+  - Self-Taught Learners
+- Collects relevant educational, professional, and skill-related information.
+- Builds a personalized career profile.
 
-- **Frontend**: React 19, Vite 8, Tailwind CSS v4, React Router v7, Axios, Lucide React, Vitest + React Testing Library.
-- **Backend**: Node.js 22 (ESM), Express 4, MongoDB + Mongoose 8, Zod 4, JWT (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`, `express-rate-limit`, `multer`, `pdf-parse`, `mammoth`, `@google/generative-ai`.
-- **API Reference**: See [server/docs/API.md](server/docs/API.md).
+### 2. AI-Powered Career Guidance
+- Provides AI-assisted career recommendations.
+- Helps users explore career paths aligned with their interests and skills.
+- Offers personalized career-related guidance through an AI chatbot.
 
----
+### 3. Skill Gap Analysis
+- Identifies the difference between current and target skill levels.
+- Organizes skills based on proficiency and priority.
+- Helps users identify critical areas for improvement.
 
-## Local Setup & Installation
+### 4. Skill Verification and Assessment
+Provides dedicated assessment experiences:
+
+- **Quiz:** Tests technical knowledge through objective and scenario-based questions.
+- **Concept:** Helps users learn concepts through structured explanations and knowledge checks.
+- **Code:** Provides coding challenges to evaluate practical programming skills.
+
+### 5. Career Readiness Dashboard
+- Displays career readiness indicators.
+- Tracks skill proficiency and career alignment.
+- Helps users monitor their progress and improvement areas.
+
+### 6. Assessment History and Reports
+- Maintains assessment records.
+- Tracks assessment performance.
+- Provides access to individual assessment reports.
+
+### 7. Personalized Learning Roadmap
+- Helps users plan skill development.
+- Organizes learning activities based on identified skill gaps.
+- Supports continuous progress tracking.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| AI Integration | Google Gemini API |
+| API Communication | REST APIs |
+| Development Tools | VS Code, MongoDB Compass, Git, GitHub |
+
+## Project Structure
+
+```text
+CareerPilot-AI/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── hooks/
+│       ├── context/
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── services/
+│   │   └── server.js
+│   │
+│   ├── .env.example
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+*Note: Update the folder structure if your actual implementation differs.*
+
+## Installation and Setup
 
 ### Prerequisites
-- **Node.js**: v18+ (tested on v22.17.0)
-- **MongoDB**: Local MongoDB (`mongodb://127.0.0.1:27017/careerpilot`) or MongoDB Atlas URI.
 
-### 1. Backend Setup
+Make sure the following are installed:
+
+- Node.js
+- npm
+- MongoDB Community Server
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/CareerPilot-AI.git
+cd CareerPilot-AI
+```
+
+### 2. Backend Setup
+
 ```bash
 cd server
 npm install
-cp .env.example .env
 ```
-Edit `server/.env` (required in production: `JWT_SECRET`, `MONGO_URI`, `CORS_ORIGINS`; optional: `GEMINI_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JSEARCH_API_KEY`).
 
-Start the API server:
+Create a `.env` file inside the `server` directory and configure:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/careerpilot
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Add any other environment variables required by your implementation.
+
+Start the backend:
+
 ```bash
 npm run dev
 ```
 
-### 2. Frontend Setup
+The backend should run at:
+
+```text
+http://localhost:5000
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
 
----
+Open the application in your browser:
 
-## Testing & Quality Checks
-
-### Backend (`server/`)
-```bash
-npm test
-```
-Runs unit, persona scenario, PDF extraction, AI schema/security, and HTTP API integration/ownership tests using `node --test`.
-
-### Frontend (`client/`)
-```bash
-npm run lint
-npm test
-npm run build
+```text
+http://localhost:5173
 ```
 
----
+### 4. Database Setup
 
-## Security & Integrity Guarantees
-- Fails fast in production if `JWT_SECRET` is missing; restricts CORS via `CORS_ORIGINS`.
-- Enforces file-extension and magic-byte validation on resume uploads (`5MB` max).
-- Isolates untrusted user inputs inside `<untrusted_user_input>` prompt boundaries and validates structured AI outputs via Zod.
-- Never fabricates hiring probabilities, vacancies, salary statistics, or resume metrics.
+1. Start your local MongoDB server.
+2. Open MongoDB Compass.
+3. Connect using:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+4. The application uses the `careerpilot` database configured in the backend environment variables.
+
+## Environment Variables
+
+Never commit your actual `.env` file or API keys to GitHub.
+
+Use `.env.example` to document the required configuration:
+
+```env
+PORT=5000
+MONGO_URI=
+GEMINI_API_KEY=
+```
+
+## Application Workflow
+
+1. User registers or accesses the platform.
+2. User completes the Career DNA onboarding process.
+3. The platform builds a personalized career profile.
+4. User explores AI-assisted career recommendations.
+5. The skill-gap analysis identifies improvement areas.
+6. User completes Quiz, Concept, or Code assessments.
+7. Assessment results contribute to competency tracking.
+8. User monitors career readiness and learning progress.
+
+## Project Objectives
+
+- Make career guidance more personalized and accessible.
+- Help users identify relevant technical skill gaps.
+- Encourage evidence-based skill assessment.
+- Provide structured learning and career development paths.
+- Track progress toward career goals.
+
+## Future Enhancements
+
+- Integration with additional AI models.
+- More comprehensive coding assessments.
+- Advanced skill verification and competency scoring.
+- Resume analysis and job description matching.
+- Job recommendation and application tracking.
+- Exportable career readiness reports.
+- Integration with external learning platforms.
+
